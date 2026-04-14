@@ -1,0 +1,38 @@
+{
+  "name": "Full Petard",
+  "short_name": "full_petard",
+  "description": "Castle drop followed by mass Petard production. Petards are suicide siege units that deal massive damage to buildings. Poles preferred for their stone mining bonus which funds the castle.",
+  "team_size": "any",
+  "required_civs": {
+    "attacker": ["Poles"]
+  },
+  "preferred_civs": ["Poles", "Teutons", "Franks"],
+  "detection": {
+    "castle_placement": {
+      "building_id": 82,
+      "forward": true,
+      "confidence": 0.5
+    },
+    "petard_spam": {
+      "unit_id": 76,
+      "alt_unit_ids": [440],
+      "min_count": 10,
+      "confidence": 0.9
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "castle_placed",
+      "label": "Castle Down — Petard Factory Online"
+    },
+    {
+      "event": "first_petard_wave",
+      "label": "Petard Wave! {count} Petards rushing in"
+    },
+    {
+      "event": "building_destroyed",
+      "label": "BOOM! Petards Delete {target}"
+    }
+  ],
+  "pooplord_notes": "Pooplord loves the chaos of mass petards. The opponent has to react immediately or lose key buildings. Poles' stone mining bonus means the castle goes up faster."
+}

@@ -1,0 +1,42 @@
+{
+  "name": "NOM (Naval on Map)",
+  "short_name": "nom",
+  "description": "Spanish cannon galleons in random inland bodies of water. Maps like Oasis, 4 Lakes, Highland, Budapest, Yucatan, and Hill Fort have water patches where docks can be built. Spanish cannon galleons are absurdly powerful and nobody expects naval on a 'land' map.",
+  "team_size": "any",
+  "required_civs": {
+    "naval": ["Spanish"]
+  },
+  "maps": ["Oasis", "Four Lakes", "Highland", "Budapest", "Yucatan", "Hill Fort"],
+  "detection": {
+    "civ_check": {
+      "civ": "Spanish",
+      "confidence": 0.3
+    },
+    "dock_on_land_map": {
+      "building_id": 45,
+      "map_type": "land",
+      "confidence": 0.7
+    },
+    "cannon_galleon_production": {
+      "unit_id": 420,
+      "alt_unit_ids": [691],
+      "min_count": 3,
+      "confidence": 0.9
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "dock_placed",
+      "label": "NOM! Dock Built on Inland Water"
+    },
+    {
+      "event": "first_cannon_galleon",
+      "label": "Cannon Galleons in the Lake!"
+    },
+    {
+      "event": "shelling_base",
+      "label": "Cannon Galleons Shelling Enemy Base from the Water"
+    }
+  ],
+  "pooplord_notes": "NOM = Naval on Map. Pooplord's signature team strategy. Spanish cannon galleons have absurd range and damage. Nobody expects to get shelled from a pond in the middle of a land map. Oasis is the OG NOM map."
+}

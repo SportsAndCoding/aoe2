@@ -1,0 +1,32 @@
+{
+  "name": "Tower Rush (Trush)",
+  "short_name": "tower_rush",
+  "description": "Feudal Age aggression where player builds Watch Towers in enemy territory to deny resources and villager access. Often targets woodlines or gold/stone.",
+  "team_size": "any",
+  "required_civs": null,
+  "strong_civs": ["Koreans", "Incas", "Teutons", "Spanish"],
+  "detection": {
+    "forward_tower": {
+      "building_id": 79,
+      "alt_building_ids": [234, 235],
+      "distance_from_enemy_resources": "<15 tiles",
+      "count_min": 2,
+      "age": "Feudal",
+      "confidence": 0.9
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "first_forward_tower",
+      "label": "Tower Rush! {player} going forward"
+    },
+    {
+      "event": "tower_chain",
+      "label": "Tower Chain — {count} towers in enemy territory"
+    },
+    {
+      "event": "tower_denied",
+      "label": "Tower Rush Denied"
+    }
+  ]
+}

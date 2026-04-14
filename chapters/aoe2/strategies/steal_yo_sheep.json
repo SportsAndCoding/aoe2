@@ -1,0 +1,36 @@
+{
+  "name": "Steal Yo Sheep",
+  "short_name": "steal_yo_sheep",
+  "description": "Celts on Steppe map. Celts' faster-moving shepherds steal the enemy's sheep before they can be gathered. Steppe has scattered sheep making them vulnerable to laming.",
+  "team_size": "any",
+  "required_civs": {
+    "lamer": ["Celts"]
+  },
+  "maps": ["Steppe"],
+  "detection": {
+    "civ_check": {
+      "civ": "Celts",
+      "confidence": 0.3
+    },
+    "map_check": {
+      "map": "Steppe",
+      "confidence": 0.4
+    },
+    "early_scout_movement": {
+      "toward_enemy_sheep": true,
+      "timing": "before 3:00",
+      "confidence": 0.6
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "scout_forward",
+      "label": "Scout Forward — Sheep Theft in Progress"
+    },
+    {
+      "event": "sheep_stolen",
+      "label": "Sheep Stolen! Enemy Eco Crippled"
+    }
+  ],
+  "pooplord_notes": "Classic Pooplord laming strategy. Celts have the fastest shepherds in the game. On Steppe, the sheep are spread out and unprotected. Pure disrespect."
+}

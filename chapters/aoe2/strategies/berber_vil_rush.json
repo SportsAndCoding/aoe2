@@ -1,0 +1,43 @@
+{
+  "name": "Berber Villager Rush",
+  "short_name": "berber_vil_rush",
+  "description": "Exploits Berbers' faster villager movement speed to rush enemy base in Dark Age. Villagers fight, lame resources, and make the game messy before anyone can age up.",
+  "team_size": "any",
+  "required_civs": {
+    "attacker": ["Berbers"]
+  },
+  "detection": {
+    "civ_check": {
+      "civ": "Berbers",
+      "confidence": 0.3
+    },
+    "villager_forward": {
+      "unit_id": 83,
+      "dark_age_only": true,
+      "move_commands_toward_enemy": true,
+      "no_military_production": true,
+      "timing": "before 6:00",
+      "confidence": 0.8
+    },
+    "no_age_up": {
+      "tech_id": 101,
+      "absent_before": "10:00",
+      "confidence": 0.5
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "vils_forward",
+      "label": "Berber Vil Rush! Villagers heading to enemy base"
+    },
+    {
+      "event": "first_fight",
+      "label": "Dark Age Brawl — Villager vs Villager"
+    },
+    {
+      "event": "laming",
+      "label": "Stealing Resources — Total Dark Age Chaos"
+    }
+  ],
+  "pooplord_notes": "Pooplord uses this to tilt opponents early. The Berber vil speed bonus means his villagers can hit-and-run better than the opponent's. Success is measured by how messy the game gets, not necessarily kills."
+}

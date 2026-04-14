@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GetWololo — Convert Your AoE2 Content</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4A843;
+      --gold-dark: #B8892A;
+      --cream: #F5E6C8;
+      --bg-dark: #0A0805;
+      --bg-mid: #1A1408;
+      --glass-bg: rgba(20, 15, 10, 0.55);
+      --glass-border: rgba(212, 168, 67, 0.15);
+      --glass-border-hi: rgba(212, 168, 67, 0.35);
+      --text-dim: rgba(245, 230, 200, 0.4);
+      --text-body: rgba(245, 230, 200, 0.6);
+      --text-sub: rgba(245, 230, 200, 0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url('monastery_bg.png') center/cover fixed;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--cream);
+      position: relative;
+    }
+
+    /* Warm ambient glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 40% 50% at 20% 50%, rgba(212, 168, 67, 0.04) 0%, transparent 100%),
+        radial-gradient(ellipse 40% 50% at 80% 50%, rgba(212, 168, 67, 0.04) 0%, transparent 100%),
+        radial-gradient(ellipse 60% 30% at 50% 100%, rgba(212, 168, 67, 0.06) 0%, transparent 100%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glass card */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass:hover {
+      border-color: var(--glass-border-hi);
+      box-shadow: 0 8px 32px rgba(212, 168, 67, 0.1);
+    }
+
+    .glass.highlight {
+      border-color: var(--glass-border-hi);
+      box-shadow: 0 8px 40px rgba(212, 168, 67, 0.08);
+    }
+
+    /* Typography */
+    .heading {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+
+    .body-text {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+      background: transparent;
+      border: 1px solid rgba(212, 168, 67, 0.4);
+      color: var(--gold);
+    }
+
+    .btn:hover {
+      background: rgba(212, 168, 67, 0.1);
+    }
+
+    .btn.gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      border: none;
+      color: #1A1408;
+      font-weight: 700;
+    }
+
+    .btn.gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(212, 168, 67, 0.4);
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      border-bottom: 1px solid rgba(212, 168, 67, 0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-lang {
+      background: rgba(212, 168, 67, 0.1);
+      border: 1px solid rgba(212, 168, 67, 0.3);
+      border-radius: 8px;
+      padding: 8px 16px;
+      color: var(--gold);
+      cursor: pointer;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .btn-lang:hover {
+      background: rgba(212, 168, 67, 0.2);
+    }
+
+    .btn-signin {
+      background: transparent;
+      border: 1px solid rgba(245, 230, 200, 0.2);
+      border-radius: 8px;
+      padding: 8px 20px;
+      color: var(--cream);
+      cursor: pointer;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 14px;
+    }
+
+    .btn-signin:hover {
+      border-color: rgba(245, 230, 200, 0.5);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 80px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 32px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(212, 168, 67, 0.3), rgba(184, 137, 42, 0.1));
+      border: 1px solid rgba(212, 168, 67, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p.sub {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #FFFFFF;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .hero-input-wrap {
+      padding: 8px;
+      border-radius: 12px;
+      display: flex;
+      gap: 8px;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-input {
+      flex: 1;
+      background: rgba(245, 230, 200, 0.05);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 18px;
+      color: var(--cream);
+      font-size: 15px;
+      font-family: 'Fira Sans', sans-serif;
+      outline: none;
+    }
+
+    .hero-input::placeholder {
+      color: rgba(245, 230, 200, 0.25);
+    }
+
+    .hero-input:focus {
+      background: rgba(245, 230, 200, 0.08);
+    }
+
+    .hero .btn.gold {
+      width: auto;
+      white-space: nowrap;
+    }
+
+    .faith {
+      font-size: 13px;
+      color: rgba(245, 230, 200, 0.3);
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Sections */
+    .section {
+      padding: 60px 24px 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section.pricing {
+      max-width: 1100px;
+      padding-bottom: 100px;
+    }
+
+    .section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 48px;
+      color: #FFFFFF;
+      letter-spacing: 3px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Steps */
+    .step-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+
+    .step p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-body);
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Tier cards */
+    .tier-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .tier-name {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .tier-desc {
+      font-size: 14px;
+      color: rgba(245, 230, 200, 0.5);
+      font-family: 'Fira Sans', sans-serif;
+      font-style: italic;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .tier-price-wrap {
+      margin-bottom: 24px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tier-price {
+      font-family: 'Cinzel', serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .tier-unit {
+      font-size: 14px;
+      color: var(--text-dim);
+      font-family: 'Fira Sans', sans-serif;
+      margin-left: 8px;
+      font-weight: 300;
+    }
+
+    .tier-custom {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .tier-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tier-feature {
+      font-size: 14px;
+      color: var(--text-body);
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 300;
+      display: flex;
+      gap: 8px;
+    }
+
+    .tier-feature span {
+      color: var(--gold);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      color: #1A1408;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid rgba(212, 168, 67, 0.1);
+    }
+
+    footer p {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 300;
+    }
+
+    footer .by {
+      font-size: 14px;
+      color: rgba(245, 230, 200, 0.35);
+      margin-bottom: 8px;
+    }
+
+    footer .power {
+      font-size: 12px;
+      color: rgba(245, 230, 200, 0.2);
+    }
+
+    footer .power span {
+      color: var(--gold);
+    }
+
+    /* Wololo overlay */
+    .wololo-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(65, 130, 255, 0.25) 0%, rgba(10, 8, 5, 0.95) 70%);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .wololo-text {
+      font-family: 'Cinzel', serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: #4182FF;
+      text-shadow: 0 0 40px rgba(65, 130, 255, 0.6), 0 0 80px rgba(65, 130, 255, 0.3);
+      animation: pulse 1.5s ease infinite;
+      letter-spacing: 8px;
+    }
+
+    .wololo-sub {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 16px;
+      color: rgba(245, 230, 200, 0.6);
+      margin-top: 24px;
+      font-weight: 300;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Results panel */
+    .results {
+      padding: 60px 24px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .results.visible {
+      display: block;
+    }
+
+    .results h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+      letter-spacing: 3px;
+    }
+
+    .results .strategy-badge {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .results .strategy-badge span {
+      background: rgba(212, 168, 67, 0.15);
+      border: 1px solid var(--glass-border-hi);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .result-card {
+      margin-bottom: 20px;
+    }
+
+    .result-card label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .result-card textarea {
+      width: 100%;
+      background: rgba(245, 230, 200, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 16px;
+      color: var(--cream);
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+    }
+
+    .result-card textarea:focus {
+      border-color: var(--glass-border-hi);
+      background: rgba(245, 230, 200, 0.05);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .result-actions .btn {
+      flex: 1;
+    }
+
+    .revise-wrap {
+      margin-top: 20px;
+    }
+
+    .revise-wrap input {
+      width: 100%;
+      background: rgba(245, 230, 200, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--cream);
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      outline: none;
+    }
+
+    .revise-wrap input::placeholder {
+      color: rgba(245, 230, 200, 0.25);
+    }
+
+    .revise-wrap input:focus {
+      border-color: var(--glass-border-hi);
+    }
+
+    .revise-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .result-error {
+      text-align: center;
+      padding: 20px;
+      color: #FF6B6B;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-3 {
+        grid-template-columns: 1fr !important;
+      }
+
+      nav {
+        padding: 16px 20px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero-input-wrap {
+        flex-direction: column;
+      }
+
+      .hero .btn.gold {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Wololo overlay -->
+  <div id="wololo-overlay" class="wololo-overlay hidden">
+    <div style="text-align:center">
+      <div class="wololo-text">WOLOLO...</div>
+      <div class="wololo-sub" id="wololo-sub">Converting your content...</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- NAV -->
+    <nav>
+      <span class="nav-logo">GET WOLOLO</span>
+      <div class="nav-actions">
+        <button class="btn-lang" id="btn-lang" onclick="toggleLang()">ES</button>
+        <button class="btn-signin" id="btn-signin" onclick="window.location.href='/auth/youtube'">Sign In</button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-icon">🙏</div>
+      <h1 id="hero-title">Convert Your Content</h1>
+      <p class="sub" id="hero-sub">Turn AoE2 gameplay into YouTube descriptions, chapters, and clips. Automatically.</p>
+      <div class="glass hero-input-wrap" style="padding:8px;border-radius:12px">
+        <input class="hero-input" type="text" id="hero-input" placeholder="Paste your YouTube URL here...">
+        <button class="btn gold" id="hero-cta" onclick="handleConvert()">Convert Your First Video Free</button>
+      </div>
+      <p class="faith" id="faith-display" style="color:#FFFFFF;text-shadow:0 0 10px rgba(255,255,255,0.3)">12 <span
+          id="faith-label">faith
+          remaining</span> ✦</p>
+      <!-- Optional inputs -->
+      <div style="max-width:600px;margin:24px auto 0;display:flex;gap:12px">
+        <label class="glass"
+          style="flex:1;padding:14px 18px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:10px;font-family:'Fira Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(245,230,200,0.5)">
+          <span style="color:var(--gold);font-size:18px">📂</span>
+          <span id="upload-label">.aoe2record (optional, but recommended)</span>
+          <input type="file" accept=".aoe2record" id="replay-upload" style="display:none"
+            onchange="document.getElementById('upload-label').textContent=this.files[0]?.name||'.aoe2record (optional)'">
+        </label>
+      </div>
+      <div style="max-width:600px;margin:12px auto 0">
+        <textarea class="glass" id="desc-footer" rows="3"
+          placeholder="Paste your community links, social media, hashtags... (optional)"
+          style="width:100%;padding:14px 18px;border-radius:12px;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--cream);font-family:'Fira Sans',sans-serif;font-size:14px;font-weight:300;resize:vertical;outline:none"></textarea>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results" id="results-section">
+      <h2>✦ Converted</h2>
+      <div class="strategy-badge" id="strategy-badge" style="display:none"><span id="strategy-name"></span></div>
+
+      <div class="glass result-card">
+        <label>DESCRIPTION</label>
+        <textarea id="result-desc" rows="8"></textarea>
+      </div>
+
+      <div class="glass result-card">
+        <label>CHAPTERS</label>
+        <textarea id="result-chapters" rows="12"></textarea>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn gold" onclick="copyAll()">📋 Copy All</button>
+        <button class="btn" onclick="pushToYouTube()" style="color:var(--cream);border-color:rgba(245,230,200,0.3)">🚀
+          Push to YouTube</button>
+      </div>
+
+      <div class="glass revise-wrap" style="padding:16px;border-radius:12px">
+        <input type="text" id="revise-input" placeholder="Request changes... e.g. 'remove the politics section'">
+        <div class="revise-actions">
+          <button class="btn" onclick="handleRevise()" style="width:auto;padding:10px 24px">✏️ Revise</button>
+        </div>
+      </div>
+
+      <div class="result-error hidden" id="result-error"></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+      <h2 id="how-title">How It Works</h2>
+      <div class="grid-3">
+        <div class="glass step">
+          <div class="step-icon">📜</div>
+          <h3 id="s1t">1. Paste & Upload</h3>
+          <p id="s1d">Drop your YouTube URL and optionally upload your .aoe2record replay file for deeper game
+            intelligence.</p>
+        </div>
+        <div class="glass step">
+          <div class="step-icon">🙏</div>
+          <h3 id="s2t">2. Wololo</h3>
+          <p id="s2d">Our monk analyzes your captions and replay data to identify strategies, key moments, and
+            entertainment highlights.</p>
+        </div>
+        <div class="glass step">
+          <div class="step-icon">⚔️</div>
+          <h3 id="s3t">3. Publish</h3>
+          <p id="s3d">Review the generated description and chapters. Edit if needed. Push directly to your YouTube
+            video.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section pricing">
+      <h2 id="pricing-title">Choose Your Path</h2>
+      <div class="grid-3" style="align-items:start">
+
+        <!-- MICRO MODE -->
+        <div class="glass">
+          <div class="tier-label">Pay Per Video</div>
+          <div class="tier-name" id="t1n">Micro Mode</div>
+          <div class="tier-desc" id="t1d">Small actions, big impact</div>
+          <div class="tier-price-wrap">
+            <span class="tier-price">$0.25</span>
+            <span class="tier-unit" id="t1u">per video</span>
+          </div>
+          <div class="tier-features" id="t1f">
+            <div class="tier-feature"><span>✦</span> Chapters + description</div>
+            <div class="tier-feature"><span>✦</span> Replay file analysis</div>
+            <div class="tier-feature"><span>✦</span> 1 revision per video</div>
+            <div class="tier-feature"><span>✦</span> GetWololo footer credit</div>
+          </div>
+          <button class="btn" id="t1c">Start Converting</button>
+        </div>
+
+        <!-- BLOCK PRINTING -->
+        <div class="glass highlight">
+          <div class="popular-badge">Popular</div>
+          <div class="tier-label">Subscription</div>
+          <div class="tier-name" id="t2n">Block Printing</div>
+          <div class="tier-desc" id="t2d">Extended range for your content</div>
+          <div class="tier-price-wrap">
+            <span class="tier-price">$9.99</span>
+            <span class="tier-unit" id="t2u">per month</span>
+          </div>
+          <div class="tier-features" id="t2f">
+            <div class="tier-feature"><span>✦</span> 20 video credits / month</div>
+            <div class="tier-feature"><span>✦</span> Shorts clip suggestions</div>
+            <div class="tier-feature"><span>✦</span> Spanish language output</div>
+            <div class="tier-feature"><span>✦</span> Creator profile (Civilization)</div>
+            <div class="tier-feature"><span>✦</span> Unlimited revisions</div>
+            <div class="tier-feature"><span>✦</span> Auto-push to YouTube</div>
+            <div class="tier-feature"><span>✦</span> Auto-cut Shorts (9:16)</div>
+            <div class="tier-feature"><span>✦</span> No footer credit</div>
+          </div>
+          <button class="btn gold" id="t2c">Upgrade Your Monastery</button>
+        </div>
+
+        <!-- HERBAL MEDICINE -->
+        <div class="glass">
+          <div class="tier-label">Back Catalog</div>
+          <div class="tier-name" id="t3n">Herbal Medicine</div>
+          <div class="tier-desc" id="t3d">Heal your entire video army</div>
+          <div class="tier-price-wrap">
+            <span class="tier-custom">Custom Quote</span>
+          </div>
+          <div class="tier-features" id="t3f">
+            <div class="tier-feature"><span>✦</span> Free channel scan & diagnosis</div>
+            <div class="tier-feature"><span>✦</span> Bulk convert your back catalog</div>
+            <div class="tier-feature"><span>✦</span> Volume pricing from $0.10/video</div>
+            <div class="tier-feature"><span>✦</span> Captions-only processing</div>
+            <div class="tier-feature"><span>✦</span> Fix years of copy-paste descriptions</div>
+            <div class="tier-feature"><span>✦</span> Custom quote based on your channel</div>
+          </div>
+          <button class="btn gold" id="t3c">Get Free Channel Scan Now</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="by" id="footer-by">Created by LuvDaBiebz</p>
+      <p class="power"><span id="footer-power">Chapters & descriptions powered by</span> <span>GetWololo.com</span></p>
+    </footer>
+
+  </div>
+
+  <script>
+    const LANG = {
+      en: {
+        btn_lang: "ES", btn_signin: "Sign In",
+        hero_title: "Convert Your Content",
+        hero_sub: "Turn AoE2 gameplay into YouTube descriptions, chapters, and clips. Automatically.",
+        hero_cta: "Convert Your First Video Free",
+        hero_placeholder: "Paste your YouTube URL here...",
+        how_title: "How It Works",
+        s1t: "1. Paste & Upload", s1d: "Drop your YouTube URL and optionally upload your .aoe2record replay file for deeper game intelligence.",
+        s2t: "2. Wololo", s2d: "Our monk analyzes your captions and replay data to identify strategies, key moments, and entertainment highlights.",
+        s3t: "3. Publish", s3d: "Review the generated description and chapters. Edit if needed. Push directly to your YouTube video.",
+        pricing_title: "Set Your Waypoints",
+        t1n: "Micro Mode", t1d: "Small actions, big impact", t1u: "per video",
+        t1f: ["Chapters + description", "Replay file analysis", "1 revision per video", "GetWololo footer credit"],
+        t1c: "Start Converting",
+        t2n: "Block Printing", t2d: "Extended range for your content", t2u: "per month",
+        t2f: ["20 video credits / month", "Shorts clip suggestions", "Spanish language output", "Creator profile (Civilization)", "Unlimited revisions", "Auto-push to YouTube", "Auto-cut Shorts (9:16)", "No footer credit"],
+        t2c: "Upgrade Your Monastery",
+        t3n: "Herbal Medicine", t3d: "Heal your entire video army",
+        t3f: ["Free channel scan & diagnosis", "Bulk convert your back catalog", "Volume pricing from $0.10/video", "Captions-only processing", "Fix years of copy-paste descriptions", "Custom quote based on your channel"],
+        t3c: "Get Free Channel Scan Now",
+        faith_label: "faith remaining",
+        footer_by: "Created by LuvDaBiebz",
+        footer_power: "Chapters & descriptions powered by",
+        wololo_converting: "Converting your content...",
+        wololo_done: "✦ Converted!",
+      },
+      es: {
+        btn_lang: "EN", btn_signin: "Iniciar sesión",
+        hero_title: "Convierte Tu Contenido",
+        hero_sub: "Transforma tu gameplay de AoE2 en descripciones, capítulos y clips de YouTube. Automáticamente.",
+        hero_cta: "Convierte Tu Primer Video Gratis",
+        hero_placeholder: "Pega tu URL de YouTube aquí...",
+        how_title: "Cómo Funciona",
+        s1t: "1. Pega y Sube", s1d: "Ingresa tu URL de YouTube y opcionalmente sube tu archivo .aoe2record para un análisis más profundo.",
+        s2t: "2. Wololo", s2d: "Nuestro monje analiza tus subtítulos y datos de replay para identificar estrategias, momentos clave y highlights.",
+        s3t: "3. Publica", s3d: "Revisa la descripción y capítulos generados. Edita si es necesario. Publica directamente en tu video de YouTube.",
+        pricing_title: "Establece Tus Puntos de Ruta",
+        t1n: "Micro Mode", t1d: "Pequeñas acciones, gran impacto", t1u: "por video",
+        t1f: ["Capítulos + descripción", "Análisis de archivo replay", "1 revisión por video", "Crédito GetWololo"],
+        t1c: "Empezar a Convertir",
+        t2n: "Block Printing", t2d: "Alcance extendido para tu contenido", t2u: "por mes",
+        t2f: ["20 créditos de video / mes", "Sugerencias de Shorts", "Salida en español", "Perfil de creador (Civilización)", "Revisiones ilimitadas", "Auto-publicar en YouTube", "Corte automático de Shorts (9:16)", "Sin crédito en pie de página"],
+        t2c: "Mejora Tu Monasterio",
+        t3n: "Herbal Medicine", t3d: "Sana tu ejército de videos",
+        t3f: ["Escaneo gratuito de tu canal", "Conversión masiva de tu catálogo", "Precios por volumen desde $0.10/video", "Procesamiento solo con subtítulos", "Repara años de descripciones copiadas", "Cotización personalizada para tu canal"],
+        t3c: "Escaneo Gratuito de Canal",
+        faith_label: "fe restante",
+        footer_by: "Creado por LuvDaBiebz",
+        footer_power: "Capítulos y descripciones generados por",
+        wololo_converting: "Convirtiendo tu contenido...",
+        wololo_done: "✦ ¡Convertido!",
+      }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'es' : 'en';
+      applyLang();
+    }
+
+    function applyLang() {
+      const t = LANG[currentLang];
+      document.getElementById('btn-lang').textContent = t.btn_lang;
+      document.getElementById('btn-signin').textContent = t.btn_signin;
+      document.getElementById('hero-title').textContent = t.hero_title;
+      document.getElementById('hero-sub').textContent = t.hero_sub;
+      document.getElementById('hero-cta').textContent = t.hero_cta;
+      document.getElementById('hero-input').placeholder = t.hero_placeholder;
+      document.getElementById('how-title').textContent = t.how_title;
+      document.getElementById('s1t').textContent = t.s1t;
+      document.getElementById('s1d').textContent = t.s1d;
+      document.getElementById('s2t').textContent = t.s2t;
+      document.getElementById('s2d').textContent = t.s2d;
+      document.getElementById('s3t').textContent = t.s3t;
+      document.getElementById('s3d').textContent = t.s3d;
+      document.getElementById('pricing-title').textContent = t.pricing_title;
+      document.getElementById('t1n').textContent = t.t1n;
+      document.getElementById('t1d').textContent = t.t1d;
+      document.getElementById('t1u').textContent = t.t1u;
+      document.getElementById('t1c').textContent = t.t1c;
+      document.getElementById('t2n').textContent = t.t2n;
+      document.getElementById('t2d').textContent = t.t2d;
+      document.getElementById('t2u').textContent = t.t2u;
+      document.getElementById('t2c').textContent = t.t2c;
+      document.getElementById('t3n').textContent = t.t3n;
+      document.getElementById('t3d').textContent = t.t3d;
+      document.getElementById('t3c').textContent = t.t3c;
+      document.getElementById('faith-label').textContent = t.faith_label;
+      document.getElementById('footer-by').textContent = t.footer_by;
+      document.getElementById('footer-power').textContent = t.footer_power;
+
+      // Update feature lists
+      updateFeatures('t1f', t.t1f);
+      updateFeatures('t2f', t.t2f);
+      updateFeatures('t3f', t.t3f);
+    }
+
+    function updateFeatures(id, features) {
+      const el = document.getElementById(id);
+      el.innerHTML = features.map(f => `<div class="tier-feature"><span>✦</span> ${f}</div>`).join('');
+    }
+
+    const API = '';
+    let sessionId = null;
+
+    async function handleConvert() {
+      const url = document.getElementById('hero-input').value;
+      if (!url) return;
+
+      if (!isAuthed) {
+        sessionStorage.setItem('pending_url', url);
+        window.location.href = '/auth/youtube';
+        return;
+      }
+
+      const overlay = document.getElementById('wololo-overlay');
+      const sub = document.getElementById('wololo-sub');
+      const t = LANG[currentLang];
+      const resultsEl = document.getElementById('results-section');
+      const errorEl = document.getElementById('result-error');
+
+      // Hide previous results
+      resultsEl.classList.remove('visible');
+      errorEl.classList.add('hidden');
+
+      // Show wololo
+      overlay.classList.remove('hidden');
+      sub.textContent = t.wololo_converting;
+
+      // Build form data
+      const formData = new FormData();
+      formData.append('youtube_url', url);
+      formData.append('language', currentLang);
+      formData.append('player', 'pooplord');
+
+      // Optional replay file
+      const replayInput = document.getElementById('replay-upload');
+      if (replayInput && replayInput.files.length > 0) {
+        formData.append('replay_file', replayInput.files[0]);
+      }
+
+      // Optional description footer
+      const footerEl = document.getElementById('desc-footer');
+      if (footerEl && footerEl.value.trim()) {
+        formData.append('description_footer', footerEl.value.trim());
+      }
+
+      try {
+        const resp = await fetch(API + '/convert', { method: 'POST', body: formData });
+
+        if (!resp.ok) {
+          const err = await resp.json();
+          throw new Error(err.detail || 'Conversion failed');
+        }
+
+        const data = await resp.json();
+        sessionId = data.session_id;
+
+        // Show done
+        sub.textContent = t.wololo_done;
+        await new Promise(r => setTimeout(r, 1500));
+        overlay.classList.add('hidden');
+
+        // Populate results
+        document.getElementById('result-desc').value = data.description;
+        document.getElementById('result-chapters').value = data.chapters;
+
+        // Strategy badge
+        const badge = document.getElementById('strategy-badge');
+        if (data.strategy_detected) {
+          document.getElementById('strategy-name').textContent = '🙏 ' + data.strategy_detected + ' detected (' + Math.round(data.confidence * 100) + '% confidence)';
+          badge.style.display = 'block';
+        } else {
+          badge.style.display = 'none';
+        }
+
+        // Show results, scroll to them
+        resultsEl.classList.add('visible');
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      } catch (e) {
+        overlay.classList.add('hidden');
+        errorEl.textContent = 'Error: ' + e.message;
+        errorEl.classList.remove('hidden');
+        resultsEl.classList.add('visible');
+        resultsEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    async function handleRevise() {
+      if (!sessionId) return;
+      const feedback = document.getElementById('revise-input').value;
+      if (!feedback.trim()) return;
+
+      const overlay = document.getElementById('wololo-overlay');
+      const sub = document.getElementById('wololo-sub');
+      const t = LANG[currentLang];
+
+      overlay.classList.remove('hidden');
+      sub.textContent = '✏️ Revising...';
+
+      try {
+        const resp = await fetch(API + '/revise', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: sessionId, feedback: feedback }),
+        });
+
+        if (!resp.ok) {
+          const err = await resp.json();
+          throw new Error(err.detail || 'Revision failed');
+        }
+
+        const data = await resp.json();
+
+        sub.textContent = t.wololo_done;
+        await new Promise(r => setTimeout(r, 1500));
+        overlay.classList.add('hidden');
+
+        document.getElementById('result-desc').value = data.description;
+        document.getElementById('result-chapters').value = data.chapters;
+        document.getElementById('revise-input').value = '';
+
+      } catch (e) {
+        overlay.classList.add('hidden');
+        alert('Revision error: ' + e.message);
+      }
+    }
+
+    function copyAll() {
+      const desc = document.getElementById('result-desc').value;
+      const chapters = document.getElementById('result-chapters').value;
+      const full = desc + '\n\n' + chapters;
+      navigator.clipboard.writeText(full).then(() => {
+        const btn = event.target;
+        const orig = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => btn.textContent = orig, 2000);
+      });
+    }
+
+    let youtubeUrl = '';
+    let isAuthed = false;
+
+    // Check auth status on load
+    fetch('/auth/status').then(r => r.json()).then(data => {
+      isAuthed = data.authenticated;
+      if (isAuthed) {
+        document.getElementById('btn-signin').textContent = '✅ YouTube Connected';
+        document.getElementById('btn-signin').style.borderColor = 'rgba(212,168,67,0.4)';
+        document.getElementById('btn-signin').style.color = '#D4A843';
+
+        // Resume pending conversion after OAuth redirect
+        const pending = sessionStorage.getItem('pending_url');
+        if (pending) {
+          sessionStorage.removeItem('pending_url');
+          document.getElementById('hero-input').value = pending;
+          handleConvert();
+        }
+      }
+    }).catch(() => { });
+
+    function pushToYouTube() {
+      if (!isAuthed) {
+        window.location.href = '/auth/youtube';
+        return;
+      }
+
+      const desc = document.getElementById('result-desc').value;
+      const chapters = document.getElementById('result-chapters').value;
+      const url = document.getElementById('hero-input').value;
+
+      if (!url || !desc) return;
+
+      const btn = event.target;
+      btn.textContent = '🚀 Pushing...';
+      btn.disabled = true;
+
+      fetch('/push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ youtube_url: url, description: desc, chapters: chapters }),
+      })
+        .then(r => { if (!r.ok) throw r; return r.json(); })
+        .then(data => {
+          btn.textContent = '✅ Pushed to YouTube!';
+          setTimeout(() => { btn.textContent = '🚀 Push to YouTube'; btn.disabled = false; }, 3000);
+        })
+        .catch(async (r) => {
+          const err = await r.json().catch(() => ({ detail: 'Push failed' }));
+          if (err.detail && err.detail.includes('Connect your YouTube')) {
+            window.location.href = '/auth/youtube';
+          } else {
+            alert('Push failed: ' + (err.detail || 'Unknown error'));
+            btn.textContent = '🚀 Push to YouTube';
+            btn.disabled = false;
+          }
+        });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "Buck Wylio",
+  "short_name": "buck_wylio",
+  "description": "3v3 Arena strategy. Like Slow and Clean but the pocket player is Cumans who does a token tower rush while booming behind it. The flanks make the game super messy while Cumans uses their feudal age TC bonus to boom faster than anyone else.",
+  "team_size": "3v3",
+  "required_civs": {
+    "pocket": ["Cumans"]
+  },
+  "maps": ["Arena"],
+  "detection": {
+    "civ_check": {
+      "civ": "Cumans",
+      "pocket_position": true,
+      "confidence": 0.4
+    },
+    "map_check": {
+      "map": "Arena",
+      "confidence": 0.3
+    },
+    "pocket_tower_rush": {
+      "building_id": 79,
+      "forward": true,
+      "by_pocket": true,
+      "confidence": 0.5
+    },
+    "pocket_second_tc_feudal": {
+      "building_id": 109,
+      "timing": "feudal age",
+      "confidence": 0.7,
+      "note": "Cumans can build 2nd TC in Feudal"
+    },
+    "flanks_messy": {
+      "flank_players_forward": true,
+      "confidence": 0.5
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "flanks_forward",
+      "label": "Flanks Going Aggressive — Making It Messy"
+    },
+    {
+      "event": "pocket_towers",
+      "label": "Buck Wylio! Cumans Token Tower Rush"
+    },
+    {
+      "event": "pocket_booming",
+      "label": "Cumans Booming Behind the Chaos — 2nd TC in Feudal"
+    },
+    {
+      "event": "pocket_knights",
+      "label": "Cumans Knights Rolling Out — Time to Clean Up"
+    }
+  ],
+  "pooplord_notes": "Named after... something. The key insight is that the Cumans pocket doesn't need to commit to the tower rush — it's just a distraction. The real play is the Feudal 2nd TC boom. By the time enemies deal with the towers, Cumans has an eco lead."
+}

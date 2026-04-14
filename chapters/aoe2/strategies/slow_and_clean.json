@@ -1,0 +1,49 @@
+{
+  "name": "Slow and Clean",
+  "short_name": "slow_and_clean",
+  "description": "Team game strategy where all but one teammate TC drops or disrupts in Dark Age, making the game chaotic. The one untouched ally goes fast Castle into Knights to clean up the mess. Incredibly powerful because the knight player has perfect eco while everyone else is fighting.",
+  "team_size": "3v3+",
+  "required_civs": null,
+  "preferred_civs": {
+    "disruptors": ["Sicilians", "Persians", "Cumans"],
+    "cleaner": ["Franks", "Lithuanians", "Berbers", "Huns"]
+  },
+  "detection": {
+    "multiple_tc_drops": {
+      "building_id": 109,
+      "forward": true,
+      "by_different_players": true,
+      "min_players": 2,
+      "confidence": 0.8
+    },
+    "one_ally_untouched": {
+      "no_forward_buildings": true,
+      "fast_castle": true,
+      "tech_id": 102,
+      "before_time": "16:00",
+      "confidence": 0.6
+    },
+    "knight_production": {
+      "unit_id": 38,
+      "by_fast_castle_player": true,
+      "min_count": 5,
+      "before_time": "20:00",
+      "confidence": 0.7
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "tc_drops_begin",
+      "label": "Slow and Clean — {count} TC Drops Going In"
+    },
+    {
+      "event": "cleaner_castles",
+      "label": "{player} Hits Castle Age — Knights Incoming"
+    },
+    {
+      "event": "knights_clean_up",
+      "label": "The Clean-Up! Knights Mopping Up the Chaos"
+    }
+  ],
+  "pooplord_notes": "One of Pooplord's most powerful team strategies. The disruptors don't need to win their fights — they just need to keep the enemy busy long enough for the knight player to boom and roll in. Named because the knight player's job is slow (boom) then clean (knights)."
+}

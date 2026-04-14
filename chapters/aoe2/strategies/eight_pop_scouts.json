@@ -1,0 +1,42 @@
+{
+  "name": "8-Pop Scouts",
+  "short_name": "eight_pop_scouts",
+  "description": "All-in scout rush. Player makes exactly 8 villagers (6 + 3 starting = total 8 pop), then stops villager production entirely and goes all-in on scout cavalry. Khmer can do this because they don't need buildings to advance ages.",
+  "team_size": "1v1",
+  "required_civs": {
+    "attacker": ["Khmer"]
+  },
+  "detection": {
+    "civ_check": {
+      "civ": "Khmer",
+      "confidence": 0.3
+    },
+    "low_vil_count": {
+      "unit_id": 83,
+      "max_queued": 6,
+      "stops_before": "8:00",
+      "confidence": 0.7
+    },
+    "mass_scouts": {
+      "unit_id": 448,
+      "min_count": 5,
+      "timing": "before 12:00",
+      "confidence": 0.8
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "vil_production_stops",
+      "label": "All-In! Villager production stopped at 8 pop"
+    },
+    {
+      "event": "scouts_streaming",
+      "label": "Scout Flood — {count} scouts heading to enemy base"
+    },
+    {
+      "event": "do_or_die",
+      "label": "Make or Break — No eco behind this"
+    }
+  ],
+  "pooplord_notes": "This is a do-or-die build. If the scouts don't do enough damage, the game is over. Khmer's ability to advance ages without buildings is what makes this possible."
+}

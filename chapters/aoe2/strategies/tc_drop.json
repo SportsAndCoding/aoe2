@@ -1,0 +1,38 @@
+{
+  "name": "TC Drop",
+  "short_name": "tc_drop",
+  "description": "Player builds a Town Center in or near enemy territory. Sicilians are preferred because their TC bonus and First Crusade tech make it viable. Unlike Persian Douche which deletes the starting TC, this is an additional TC placed forward.",
+  "team_size": "any",
+  "required_civs": {
+    "attacker": ["Sicilians"]
+  },
+  "preferred_civs": ["Sicilians", "Persians", "Cumans"],
+  "detection": {
+    "forward_tc": {
+      "building_id": 109,
+      "distance_from_enemy_tc": "<40 tiles",
+      "timing": "before 15:00",
+      "has_existing_tc": true,
+      "confidence": 0.9
+    },
+    "civ_check": {
+      "civ": "Sicilians",
+      "confidence": 0.4
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "forward_tc_placed",
+      "label": "TC Drop! {player} building Town Center in enemy territory"
+    },
+    {
+      "event": "tc_vilproduction",
+      "label": "Villagers pouring out of forward TC"
+    },
+    {
+      "event": "tc_denied",
+      "label": "Forward TC Denied!"
+    }
+  ],
+  "pooplord_notes": "Pooplord's go-to disruptive strategy. In team games (Slow and Clean), multiple players TC drop while one ally goes untouched. Sicilians preferred for the bonus damage resistance."
+}

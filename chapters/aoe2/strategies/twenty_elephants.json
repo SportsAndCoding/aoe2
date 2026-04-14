@@ -1,0 +1,42 @@
+{
+  "name": "20 Elephants in 20 Minutes",
+  "short_name": "twenty_elephants",
+  "description": "Malay fast Castle into mass Battle Elephant production. Malay elephants are cheap (Age discount), allowing 20 elephants by the 20-minute mark.",
+  "team_size": "any",
+  "required_civs": {
+    "attacker": ["Malay"]
+  },
+  "detection": {
+    "civ_check": {
+      "civ": "Malay",
+      "confidence": 0.3
+    },
+    "elephant_mass": {
+      "unit_id": 1132,
+      "alt_unit_ids": [239, 1134],
+      "min_count": 15,
+      "before_time": "25:00",
+      "confidence": 0.9
+    },
+    "fast_castle": {
+      "tech_id": 102,
+      "before_time": "16:00",
+      "confidence": 0.4
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "castle_age",
+      "label": "{player} Castle Age — Elephant Production Starting"
+    },
+    {
+      "event": "elephant_threshold",
+      "label": "20 Elephants on the Field!"
+    },
+    {
+      "event": "elephant_push",
+      "label": "Elephant Stampede — {count} elephants attacking"
+    }
+  ],
+  "pooplord_notes": "The title is the strategy. Malay age discount means cheap elephants. If you hit 20 elephants by 20 minutes in a typical game, most opponents can't deal with it."
+}

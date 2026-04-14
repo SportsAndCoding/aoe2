@@ -1,0 +1,84 @@
+{
+  "name": "Goth Condo",
+  "short_name": "goth_condo",
+  "description": "Italian player stays Feudal and slings all resources to Goth ally, who booms to Imperial and mass-produces Condottiero. The Italian civ bonus gives allies access to Condottiero, and the Goth infantry discount makes them extremely cost-effective.",
+  "team_size": "2v2",
+  "required_civs": {
+    "slinger": ["Italians"],
+    "boomer": ["Goths"]
+  },
+  "detection": {
+    "civ_combo": {
+      "same_team": ["Italians", "Goths"],
+      "confidence": 0.6,
+      "note": "Italians+Goths on same team is strong signal but not conclusive"
+    },
+    "sling_pattern": {
+      "slinger_max_buildings": 15,
+      "slinger_no_age_up_past": "Feudal",
+      "tribute_starts_before": "20:00",
+      "tribute_count_min": 5,
+      "tribute_target": "ally",
+      "confidence": 0.9
+    },
+    "unit_spam": {
+      "unit_id": 882,
+      "unit_name": "Condottiero",
+      "min_count": 20,
+      "produced_by": "boomer",
+      "confidence": 0.95
+    },
+    "alt_unit_id": 1258,
+    "alt_unit_name": "Condottiero (DE variant)"
+  },
+  "chapter_moments": [
+    {
+      "event": "first_tribute",
+      "label": "Sling Begins — {slinger} feeding {boomer}",
+      "description": "Italian player starts sending food and gold to Goth ally"
+    },
+    {
+      "event": "heavy_sling",
+      "label": "Full Sling Mode",
+      "trigger": "3+ tributes within 2 minutes",
+      "description": "Slinger is now fully committed to feeding the boomer"
+    },
+    {
+      "event": "boomer_castle_age",
+      "label": "{boomer} hits Castle Age",
+      "tech_id": 102
+    },
+    {
+      "event": "boomer_imperial",
+      "label": "{boomer} hits Imperial — Condo Spam Incoming",
+      "tech_id": 103
+    },
+    {
+      "event": "first_condo",
+      "label": "First Condottiero Produced",
+      "unit_id": 882
+    },
+    {
+      "event": "condo_wave",
+      "label": "Condottiero Wave — {count} units attacking",
+      "trigger": "10+ condos in attack command within 30 seconds"
+    },
+    {
+      "event": "enemy_castle_response",
+      "label": "Castle Drop Response",
+      "trigger": "enemy builds castle near ally base"
+    }
+  ],
+  "counter_strategies": [
+    "Early aggression before Imperial",
+    "Castle drop to deny boomer",
+    "Kill the slinger's eco"
+  ],
+  "typical_timeline": {
+    "0:00-8:00": "Dark/Feudal — slinger builds eco, boomer booms",
+    "8:00-15:00": "Slinger starts tributing, boomer advances through Castle",
+    "15:00-22:00": "Heavy sling, boomer approaches Imperial",
+    "22:00-30:00": "Condottiero mass production and attack waves"
+  },
+  "pooplord_notes": "Pooplord has been running this strategy for nearly a decade. He typically plays the Italian slinger role. His partner plays Goths. The strategy is most effective on Black Forest where early aggression is limited by walled-off choke points."
+}

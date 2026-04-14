@@ -1,0 +1,38 @@
+{
+  "name": "Svan Tower Death Machine",
+  "short_name": "svan_tower",
+  "description": "Georgian Svan Towers (unique building) advancing down the enemy's throat. Svan Towers are fortified towers with extra HP and garrison capacity. Player builds a chain of them pushing into enemy territory. Often done on Michi (wall map) or Budapest, or as a late-game NOM win condition.",
+  "team_size": "any",
+  "required_civs": {
+    "attacker": ["Georgians"]
+  },
+  "maps": ["Michi", "Budapest"],
+  "detection": {
+    "civ_check": {
+      "civ": "Georgians",
+      "confidence": 0.3
+    },
+    "tower_chain": {
+      "building_id": 1665,
+      "alt_building_ids": [235, 236],
+      "min_count": 5,
+      "progressively_forward": true,
+      "confidence": 0.9
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "first_svan_tower",
+      "label": "Svan Tower Placed — The Death Machine Begins"
+    },
+    {
+      "event": "tower_chain_extends",
+      "label": "Tower Chain Advancing — {count} Towers Deep"
+    },
+    {
+      "event": "enemy_base_in_range",
+      "label": "Enemy Base Under Tower Fire!"
+    }
+  ],
+  "pooplord_notes": "Georgian Svan Towers are mini-castles. Build a chain of them and you create an unstoppable advancing wall of death. Works best on Michi after cutting through the forest, or Budapest. Can also be the endgame win condition for a NOM strategy."
+}

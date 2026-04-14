@@ -1,0 +1,39 @@
+{
+  "name": "Land Wall",
+  "short_name": "land_wall",
+  "description": "Team game extreme turtle strategy that never intends to push. Like The Onion but as a team — everyone walls, towers, and castles. Win by attrition, wonder, or enemy resignation from boredom.",
+  "team_size": "3v3+",
+  "required_civs": null,
+  "preferred_civs": ["Portuguese", "Byzantines", "Koreans", "Teutons"],
+  "detection": {
+    "extreme_walling": {
+      "wall_segments_min": 100,
+      "by_multiple_players": true,
+      "confidence": 0.7
+    },
+    "no_forward_military": {
+      "all_military_near_base": true,
+      "past_time": "25:00",
+      "confidence": 0.6
+    },
+    "wonder_or_relic_win": {
+      "building_id": 276,
+      "confidence": 0.5
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "full_wall",
+      "label": "The Land Wall — Team Goes Full Turtle"
+    },
+    {
+      "event": "enemy_siege_attempt",
+      "label": "Enemy Tries to Break Through"
+    },
+    {
+      "event": "wonder_placed",
+      "label": "Wonder Victory Incoming!"
+    }
+  ],
+  "pooplord_notes": "The team version of The Onion. Everyone commits to defense. This strategy wins by making the enemy quit from frustration. It's not about fighting — it's about NOT fighting."
+}

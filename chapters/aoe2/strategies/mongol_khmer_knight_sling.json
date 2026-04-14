@@ -1,0 +1,45 @@
+{
+  "name": "Mongol+Khmer 11-Minute Knight Sling",
+  "short_name": "mongol_khmer_sling",
+  "description": "Mongol player slings resources to Khmer ally who can advance ages without buildings. Khmer hits Castle Age by minute 11 and immediately produces knights. Steppe map preferred for open terrain.",
+  "team_size": "2v2",
+  "required_civs": {
+    "slinger": ["Mongols"],
+    "boomer": ["Khmer"]
+  },
+  "maps": ["Steppe"],
+  "detection": {
+    "civ_combo": {
+      "same_team": ["Mongols", "Khmer"],
+      "confidence": 0.5
+    },
+    "early_sling": {
+      "tribute_starts_before": "8:00",
+      "tribute_count_min": 3,
+      "confidence": 0.7
+    },
+    "fast_castle_knights": {
+      "tech_id": 102,
+      "before_time": "12:00",
+      "unit_id": 38,
+      "min_count": 3,
+      "before_time_units": "14:00",
+      "confidence": 0.9
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "sling_begins",
+      "label": "Mongol Sling Starts — Feeding the Khmer"
+    },
+    {
+      "event": "khmer_castle_age",
+      "label": "Khmer Castle Age at {time}! 11-Minute Knights?"
+    },
+    {
+      "event": "first_knights",
+      "label": "Knights on the Field at Minute {time}!"
+    }
+  ],
+  "pooplord_notes": "The Khmer no-building-requirement is the key. Mongols sling, Khmer advances without building anything, and knights hit the field before most players have even reached Castle Age. Steppe is ideal because the open terrain lets knights dominate."
+}

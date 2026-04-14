@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+anthropic
+google-auth
+google-auth-oauthlib
+google-api-python-client
+mgz-fast @ git+https://github.com/AoEInsights/mgz-fast.git
+yt-dlp

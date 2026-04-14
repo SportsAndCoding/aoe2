@@ -1,0 +1,32 @@
+# Everything
+*
+
+# Except what we need
+!.gitignore
+!requirements.txt
+!Procfile
+!runtime.txt
+!chapters/
+!chapters/__init__.py
+!chapters/aoe2/
+!chapters/aoe2/__init__.py
+!chapters/aoe2/api.py
+!chapters/aoe2/chapter_agent.py
+!chapters/aoe2/mgz_parser.py
+!chapters/aoe2/strategy_detector.py
+!chapters/aoe2/youtube_auth.py
+!chapters/aoe2/getwololo.html
+!chapters/aoe2/monastery_bg.png
+!chapters/aoe2/logo.png
+!chapters/aoe2/locales_es.json
+!chapters/aoe2/taunts.json
+!chapters/aoe2/description_footer.txt
+!chapters/aoe2/strategies/
+!chapters/aoe2/strategies/*.json
+
+# Never include
+chapters/aoe2/tokens/
+__pycache__/
+*.pyc
+*.aoe2record
+*.vtt

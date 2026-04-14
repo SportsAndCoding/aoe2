@@ -1,0 +1,41 @@
+{
+  "name": "Castle Drop",
+  "short_name": "castle_drop",
+  "description": "Player builds a Castle in or near enemy territory as an aggressive forward position. Used to deny resources, produce unique units, and apply map pressure.",
+  "team_size": "any",
+  "required_civs": null,
+  "strong_civs": ["Franks", "Teutons", "Spanish", "Turks", "Vikings", "Celts"],
+  "detection": {
+    "forward_castle": {
+      "building_id": 82,
+      "distance_from_own_tc": ">50 tiles",
+      "distance_from_enemy_tc": "<40 tiles",
+      "confidence": 0.95,
+      "note": "Castle placed closer to enemy than own base"
+    },
+    "timing": {
+      "before": "25:00",
+      "typical": "18:00-22:00",
+      "early_castle_drop": "before 17:00"
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "castle_foundation",
+      "label": "Castle Drop — {player} going aggressive",
+      "building_id": 82,
+      "condition": "forward position"
+    },
+    {
+      "event": "castle_unique_units",
+      "label": "{civ} Unique Units from Forward Castle",
+      "trigger": "unique unit production from forward castle"
+    },
+    {
+      "event": "castle_denied",
+      "label": "Castle Denied!",
+      "trigger": "castle destroyed before completion or shortly after"
+    }
+  ],
+  "pooplord_notes": "In the Pooplord BF game, P3 (Vikings) dropped castles at 19:29 and 27:34 — the first two near their own base for Berserk production, the later ones pushed forward. Pooplord's commentary at YT 16:30 'he's going for a castle' likely refers to this."
+}

@@ -1,0 +1,53 @@
+{
+  "name": "The Onion",
+  "short_name": "the_onion",
+  "description": "Extreme turtle strategy on Fortress map. Portuguese used for their feitoria (infinite resources without villagers) and organ gun defense. Layer after layer of walls, castles, and towers — like peeling an onion.",
+  "team_size": "any",
+  "required_civs": {
+    "defender": ["Portuguese"]
+  },
+  "maps": ["Fortress"],
+  "detection": {
+    "civ_check": {
+      "civ": "Portuguese",
+      "confidence": 0.3
+    },
+    "map_check": {
+      "map": "Fortress",
+      "confidence": 0.3
+    },
+    "extreme_walling": {
+      "wall_count_min": 50,
+      "stone_wall_count_min": 20,
+      "confidence": 0.7
+    },
+    "defensive_buildings": {
+      "castle_count_min": 3,
+      "tower_count_min": 5,
+      "confidence": 0.6
+    },
+    "no_forward_military": {
+      "all_units_near_base": true,
+      "confidence": 0.5
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "first_stone_wall",
+      "label": "The Onion Begins — First Layer of Walls"
+    },
+    {
+      "event": "castle_ring",
+      "label": "Castle Ring — {count} Castles Protecting the Core"
+    },
+    {
+      "event": "feitoria",
+      "label": "Feitoria Built — Infinite Resources Activated"
+    },
+    {
+      "event": "enemy_breaks_through",
+      "label": "First Wall Breached — But There Are More Layers"
+    }
+  ],
+  "pooplord_notes": "Named because every time the enemy breaks through a wall, there's another wall behind it. Portuguese feitoria means the game can go indefinitely."
+}

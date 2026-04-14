@@ -1,0 +1,38 @@
+{
+  "name": "Persian Douche",
+  "short_name": "persian_douche",
+  "description": "Player deletes starting TC and rebuilds it on top of enemy TC. Persians get bonus TC HP making this viable. One of the most disrespectful strategies in AoE2.",
+  "team_size": "1v1",
+  "required_civs": {
+    "attacker": ["Persians"]
+  },
+  "detection": {
+    "tc_delete": {
+      "action": "DELETE",
+      "building_id": 109,
+      "timing": "before 5:00",
+      "confidence": 0.7
+    },
+    "forward_tc": {
+      "building_id": 109,
+      "distance_from_enemy_tc": "<5 tiles",
+      "timing": "before 10:00",
+      "confidence": 0.95
+    }
+  },
+  "chapter_moments": [
+    {
+      "event": "tc_deleted",
+      "label": "TC Deleted — Persian Douche Incoming!"
+    },
+    {
+      "event": "forward_tc_placed",
+      "label": "Persian Douche! TC on top of enemy TC"
+    },
+    {
+      "event": "enemy_tc_destroyed",
+      "label": "Enemy TC Down — Douche Successful"
+    }
+  ],
+  "pooplord_notes": "Pooplord is known to use this strategy. It's considered griefing by some players and has contributed to his bans."
+}
